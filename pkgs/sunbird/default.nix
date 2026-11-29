@@ -33,13 +33,17 @@ appimageTools.wrapType2 (finalAttrs: {
   };
 
   profile = ''
-    export LD_PRELOAD="${loader}''${LD_PRELOAD:+:$LD_PRELOAD}"
+    export LD_PRELOAD="${finalAttrs.passthru.loader}''${LD_PRELOAD:+:$LD_PRELOAD}"
   '';
 
   extraInstallCommands = ''
     install -Dm644 ${desktopItem}/share/applications/sunbird.desktop $out/share/applications/sunbird.desktop
     install -Dm644 ${finalAttrs.contents}/com.discord.libdiscord.png $out/share/icons/hicolor/256x256/apps/sunbird.png
   '';
+
+  passthru = {
+    inherit loader;
+  };
 
   meta = {
     description = "Discord Desktop Phoenix with the Sunbird plugin runtime";
