@@ -119,7 +119,7 @@ def update_loader(original):
 
 
 def update():
-    package = Path(__file__).with_name("default.nix")
+    package = Path.cwd() / "pkgs/sunbird/default.nix"
     original = package.read_text()
     updated = update_loader(update_phoenix(original))
     if updated != original:
